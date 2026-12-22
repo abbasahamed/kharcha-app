@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kharcha</title>
+    <meta name="description" content="Log any expense in three taps. Bittu does the maths, you keep the change." />
+    <!-- maximum-scale stops iPhones zooming the page when a text field is tapped; pinch zoom still works -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FF5A36" />
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Kharcha" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/launch/375x667@2.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/launch/414x896@2.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/375x812@3.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/414x896@3.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/390x844@3.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/428x926@3.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/393x852@3.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/430x932@3.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/402x874@3.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/440x956@3.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/launch/420x912@3.png" />
+    <style>
+      html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+      body {
+        background: #ff5a36;
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      input, textarea { -webkit-user-select: text; user-select: text; }
+      button, a, input, [role='button'], [role='tab'], [role='radio'], [role='checkbox'], [role='switch'] { touch-action: manipulation; }
+      /* phone-width column on larger screens */
+      #root { display: flex; height: 100%; max-width: 480px; margin: 0 auto; position: relative; overflow: hidden; }
+      #boot { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: #ff5a36; transition: opacity 0.2s; }
+      /* Movement. Only transform and opacity are animated: the browser runs those on the graphics chip. */
+      [data-enter] { animation: rise 0.26s cubic-bezier(0.2, 0.8, 0.2, 1); }
+      [data-enter='rise'] { animation: rise-far 0.36s cubic-bezier(0.2, 0.8, 0.2, 1); }
+      [data-enter='fade'] { animation: fade 0.2s ease-out; }
+      [data-enter='pop'] { animation: pop 0.32s cubic-bezier(0.3, 1.5, 0.5, 1); }
+      [data-enter='sheet'] { animation: sheet 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+      @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+      @keyframes rise-far { from { opacity: 0; transform: translateY(25px); } }
+      @keyframes fade { from { opacity: 0; } }
+      @keyframes pop { from { opacity: 0; transform: scale(0.6); } }
+      @keyframes sheet { from { transform: translateY(100%); } }
+      [data-behind] { visibility: hidden; }
+      [data-squish] { transition: scale 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+      [data-squish]:active:not([aria-disabled='true']) { scale: 0.96; transition: scale 0.08s ease-out; }
+      [data-card] { transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
+      [data-stretchy] { transition: transform 0.55s cubic-bezier(0.25, 1.9, 0.45, 1); }
+      @media (prefers-reduced-motion: reduce) {
+        *, [data-squish]:active:not([aria-disabled='true']) { transition: none !important; }
+        [data-enter] { animation: none !important; }
+        [data-squish]:active:not([aria-disabled='true']) { scale: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>Kharcha needs JavaScript to run.</noscript>
+    <div id="root"></div>
+    <div id="boot"><img src="/icons/mark-480.png" width="160" height="160" alt="Kharcha" /></div>
+    <script>
+      // iPhones only show the pressed look of a button on pages that listen for touches.
+      document.addEventListener('touchstart', function () {}, { passive: true });
+      // Keep the whole app above the on-screen keyboard, as Android does.
+      if (window.visualViewport) {
+        var fit = function () {
+          var v = window.visualViewport;
+          if (v.scale > 1.01) return;
+          var open = window.innerHeight - v.height > 120;
+          document.getElementById('root').style.height = open ? v.height + 'px' : '';
+          if (open || v.offsetTop) window.scrollTo(0, 0);
+        };
+        window.visualViewport.addEventListener('resize', fit);
+        window.visualViewport.addEventListener('scroll', fit);
+      }
+      if ('serviceWorker' in navigator && location.port !== '8081') {
+        // A new version was just downloaded: show it now if the app was only just opened and nothing has been
+        // touched. Otherwise it appears the next time the app opens, so nothing being typed is lost.
+        var touched = false;
+        ['pointerdown', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { touched = true; }, true); });
+        if (navigator.serviceWorker.controller)
+          navigator.serviceWorker.addEventListener('controllerchange', function () { if (!touched && performance.now() < 20000) location.reload(); });
+        window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+      }
+    </script>
+  </body>
+</html>

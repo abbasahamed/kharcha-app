@@ -1,0 +1,166 @@
+{
+  "expo": {
+    "name": "Kharcha",
+    "slug": "kharcha",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo/app-icon-1024.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logo/android-foreground-1024.png",
+        "monochromeImage": "./assets/logo/android-monochrome-1024.png",
+        "backgroundColor": "#7ED6A5"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "app.kharcha",
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro",
+      "favicon": "./assets/logo/favicon-48.png"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "asyncRoutes": {
+            "web": false
+          }
+        }
+      ],
+      "expo-status-bar",
+      "@react-native-community/datetimepicker",
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FF5A36",
+          "image": "./assets/logo/splash-mark-1024.png",
+          "imageWidth": 160
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Kharcha uses the camera only to scan a friend's trip QR code.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Pick a profile photo. It stays on this phone unless you back up to an account.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "react-native-android-widget",
+        {
+          "fonts": [
+            "./node_modules/@expo-google-fonts/bricolage-grotesque/800ExtraBold/BricolageGrotesque_800ExtraBold.ttf",
+            "./node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf",
+            "./node_modules/@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf",
+            "./node_modules/@expo-google-fonts/inter/800ExtraBold/Inter_800ExtraBold.ttf"
+          ],
+          "widgets": [
+            {
+              "name": "KharchaToday",
+              "label": "Kharcha · Today",
+              "description": "Today, the last 7 days and this month",
+              "minWidth": "110dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "widgetCategory": "home_screen",
+              "previewImage": "./assets/widgets/KharchaToday.png"
+            },
+            {
+              "name": "KharchaBudgets",
+              "label": "Kharcha · Budgets",
+              "description": "What is left of each budget",
+              "minWidth": "110dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "widgetCategory": "home_screen",
+              "previewImage": "./assets/widgets/KharchaBudgets.png"
+            },
+            {
+              "name": "KharchaQuickAdd",
+              "label": "Kharcha · Quick add",
+              "description": "Log an expense without opening the app",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "widgetCategory": "home_screen",
+              "previewImage": "./assets/widgets/KharchaQuickAdd.png"
+            },
+            {
+              "name": "KharchaWeek",
+              "label": "Kharcha · Week",
+              "description": "Seven days of spending, day by day",
+              "minWidth": "250dp",
+              "minHeight": "250dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 4,
+              "resizeMode": "horizontal|vertical",
+              "widgetCategory": "home_screen",
+              "previewImage": "./assets/widgets/KharchaWeek.png"
+            },
+            {
+              "name": "KharchaTrip",
+              "label": "Kharcha · Trip",
+              "description": "Who owes whom on your trip",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "widgetCategory": "home_screen",
+              "previewImage": "./assets/widgets/KharchaTrip.png"
+            },
+            {
+              "name": "KharchaBills",
+              "label": "Kharcha · Bills",
+              "description": "The next three bills",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "widgetCategory": "home_screen",
+              "previewImage": "./assets/widgets/KharchaBills.png"
+            }
+          ]
+        }
+      ],
+      "expo-secure-store",
+      "expo-web-browser",
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/logo/android-monochrome-1024.png",
+          "color": "#FF5A36"
+        }
+      ]
+    ],
+    "scheme": "kharcha",
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
