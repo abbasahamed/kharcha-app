@@ -5,15 +5,15 @@
 </p>
 
 <p align="center">
-  <a href="https://kharcha-topaz.vercel.app"><img alt="Open the web app" src="https://img.shields.io/badge/Open_the_web_app-141414?style=for-the-badge&logo=pwa&logoColor=FFD43B"></a>
+  <a href="https://kharcha-topaz.vercel.app"><img alt="Open the web app" src="https://img.shields.io/badge/Open_the_web_app-FFD43B?style=for-the-badge&logo=googlechrome&logoColor=141414"></a>
   <a href="https://github.com/abbasahamed/kharcha-app/releases/latest/download/kharcha.apk"><img alt="Download for Android" src="https://img.shields.io/badge/Download_for_Android-FF5A36?style=for-the-badge&logo=android&logoColor=141414"></a>
 </p>
 
 <p align="center">
-  <img alt="Expo SDK 58" src="https://img.shields.io/badge/Expo-SDK_58-FAF6EF?style=flat-square&logo=expo&logoColor=141414">
-  <img alt="React Native 0.88" src="https://img.shields.io/badge/React_Native-0.88-8EC5FF?style=flat-square&logo=react&logoColor=141414">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-6.0-C3B5FF?style=flat-square&logo=typescript&logoColor=141414">
-  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-Postgres-7ED6A5?style=flat-square&logo=supabase&logoColor=141414">
+  <img alt="Expo SDK 58" src="https://img.shields.io/badge/Expo-SDK_58-FAF6EF?style=flat-square&logo=expo&logoColor=FAF6EF&labelColor=141414">
+  <img alt="React Native 0.88" src="https://img.shields.io/badge/React_Native-0.88-8EC5FF?style=flat-square&logo=react&logoColor=8EC5FF&labelColor=141414">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-6.0-C3B5FF?style=flat-square&logo=typescript&logoColor=C3B5FF&labelColor=141414">
+  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-Postgres-7ED6A5?style=flat-square&logo=supabase&logoColor=7ED6A5&labelColor=141414">
 </p>
 
 **Kharcha** (खर्चा, Hindi for *spending*) is an expense tracker for students and anyone living on a monthly budget. It works offline, needs no account, and comes with Bittu, a small yellow wallet with opinions about your food orders.
@@ -63,7 +63,7 @@ One codebase runs both the Android app and a web app you can install on an iPhon
 ## How it's built
 
 ```mermaid
-flowchart LR
+flowchart TB
   UI["Screens<br/>Expo Router"] --> Store["Store<br/>Zustand"]
   Widgets["Android widgets"] --> Store
   Store --> Device[("On the device<br/>SQLite or browser storage")]
