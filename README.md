@@ -20,6 +20,14 @@
 
 One codebase runs both the Android app and a web app you can install on an iPhone.
 
+<p align="center">
+  <a href="docs/video/kharcha.mp4">
+    <img src="docs/video/preview.webp" alt="A 15-second tour of Kharcha: logging an expense, seeing where the month went, and splitting a trip" width="100%">
+  </a>
+  <br>
+  <a href="docs/video/kharcha.mp4"><b>Watch it with sound</b></a> (15 seconds)
+</p>
+
 <br>
 
 <img src="docs/images/everyday.png" alt="Home, the Logged screen and Insights" width="100%">
